@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Corossal CRM Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body class="crm-body">
+    <header class="crm-header">
+      <div>
+        <h1>CRM Dashboard</h1>
+        <p>Visitor intelligence, leads, and login activity.</p>
+      </div>
+      <div class="crm-actions">
+        <a class="ghost-btn" href="/">View Website</a>
+        <a class="primary-btn" href="/logout">Log out</a>
+      </div>
+    </header>
+
+    <section class="crm-stats">
+      <div class="stat-card">
+        <h3>Total Visits</h3>
+        <p>{{ stats.visits }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Total Leads</h3>
+        <p>{{ stats.leads }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Successful Logins</h3>
+        <p>{{ stats.successful_logins }}</p>
+      </div>
+    </section>
+
+    <main class="crm-grid">
+      <section class="crm-panel">
+        <h2>Latest Leads</h2>
+        <div class="table">
+          <div class="table-row table-head">
+            <span>Name</span>
+            <span>Email</span>
+            <span>Company</span>
+            <span>Message</span>
+            <span>Submitted</span>
+          </div>
+          {% for lead in leads %}
+          <div class="table-row">
+            <span>{{ lead["name"] }}</span>
+            <span>{{ lead["email"] }}</span>
+            <span>{{ lead["company"] or "—" }}</span>
+            <span>{{ lead["message"] }}</span>
+            <span>{{ lead["submitted_at"] }}</span>
+          </div>
+          {% else %}
+          <p class="empty-state">No leads yet.</p>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="crm-panel">
+        <h2>Recent Visits</h2>
+        <div class="table">
+          <div class="table-row table-head">
+            <span>IP</span>
+            <span>User Agent</span>
+            <span>Path</span>
+            <span>Visited</span>
+          </div>
+          {% for visit in visits %}
+          <div class="table-row">
+            <span>{{ visit["ip"] }}</span>
+            <span class="mono">{{ visit["user_agent"] }}</span>
+            <span>{{ visit["path"] }}</span>
+            <span>{{ visit["visited_at"] }}</span>
+          </div>
+          {% else %}
+          <p class="empty-state">No visits tracked yet.</p>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="crm-panel">
+        <h2>Login Activity</h2>
+        <div class="table">
+          <div class="table-row table-head">
+            <span>Username</span>
+            <span>Status</span>
+            <span>IP</span>
+            <span>Logged In</span>
+          </div>
+          {% for login in logins %}
+          <div class="table-row">
+            <span>{{ login["username"] }}</span>
+            <span>{{ "Success" if login["success"] else "Failed" }}</span>
+            <span>{{ login["ip"] }}</span>
+            <span>{{ login["logged_in_at"] }}</span>
+          </div>
+          {% else %}
+          <p class="empty-state">No login attempts yet.</p>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

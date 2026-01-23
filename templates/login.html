@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Corossal CRM Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-card">
+      <h1>CRM Login</h1>
+      <p>Access your admin dashboard and lead intelligence.</p>
+      {% if error %}
+      <div class="alert">{{ error }}</div>
+      {% endif %}
+      <form action="/login" method="POST" class="auth-form">
+        <label>
+          Username
+          <input type="text" name="username" required />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required />
+        </label>
+        <button class="primary-btn" type="submit">Sign In</button>
+      </form>
+      <a href="/" class="secondary-link">← Back to site</a>
+    </div>
+  </body>
+</html>
