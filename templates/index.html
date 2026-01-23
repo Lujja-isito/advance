@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Corossal Software Labs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <div class="logo">Corossal<span>Labs</span></div>
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#platform">Platform</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="#contact">Start a Project</a></li>
+        </ul>
+        <a class="nav-cta" href="#contact">Book a Demo</a>
+      </nav>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">AI + Software Engineering Studio</p>
+          <h1>Build modern software that feels effortless to use.</h1>
+          <p class="hero-subtitle">
+            We design, build, and scale digital platforms for ambitious teams.
+            From MVPs to enterprise rollouts, Corossal Labs delivers lightning-fast
+            software with measurable business impact.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="primary-btn">Talk to Experts</a>
+            <a href="#services" class="ghost-btn">Explore Services</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <span>120+</span>
+              <p>Apps Delivered</p>
+            </div>
+            <div>
+              <span>99.2%</span>
+              <p>Uptime SLA</p>
+            </div>
+            <div>
+              <span>24/7</span>
+              <p>Global Support</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Realtime Pulse</h3>
+          <p>Live ops data synced with your business clock.</p>
+          <div class="pulse-time" id="timePanel">
+            <div>
+              <span class="label">Local Date</span>
+              <strong id="dateValue">Loading...</strong>
+            </div>
+            <div>
+              <span class="label">Local Time</span>
+              <strong id="timeValue">Loading...</strong>
+            </div>
+            <div>
+              <span class="label">Timezone</span>
+              <strong id="timezoneValue">Loading...</strong>
+            </div>
+          </div>
+          <a href="/crm" class="secondary-link">Open CRM Dashboard</a>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section id="services" class="section">
+        <div class="section-heading">
+          <h2>Premium Software Services</h2>
+          <p>
+            Build performant experiences across web, mobile, and cloud with a dedicated
+            product team.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Product Strategy</h3>
+            <p>
+              Roadmaps, discovery workshops, and validated MVPs to move fast with confidence.
+            </p>
+          </article>
+          <article class="card">
+            <h3>UI/UX Systems</h3>
+            <p>
+              Pixel-perfect interfaces, design systems, and journeys optimized for conversion.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Cloud Engineering</h3>
+            <p>
+              Scalable architecture, DevOps automation, and security-first infrastructure.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="platform" class="section highlight">
+        <div class="split">
+          <div>
+            <h2>Corossal OS for Enterprise Delivery</h2>
+            <p>
+              We accelerate delivery with an integrated platform: analytics, CRM tracking,
+              and user intelligence built into every engagement.
+            </p>
+            <ul>
+              <li>Customer insight tracking and lead capture automation.</li>
+              <li>Secure admin dashboards with login activity monitoring.</li>
+              <li>Realtime system signals and uptime awareness.</li>
+            </ul>
+            <a class="primary-btn" href="#contact">Get a Proposal</a>
+          </div>
+          <div class="platform-panel">
+            <h3>Automation Suite</h3>
+            <p>Lead routing • SLA reporting • App observability</p>
+            <div class="pill-grid">
+              <span>CRM Insights</span>
+              <span>Realtime Alerts</span>
+              <span>Secure Logins</span>
+              <span>Custom APIs</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="insights" class="section">
+        <div class="section-heading">
+          <h2>Built for impressive scrolling experiences</h2>
+          <p>
+            Smooth sections, thoughtful typography, and a bold palette keep visitors engaged.
+          </p>
+        </div>
+        <div class="timeline">
+          <div>
+            <h4>01 — Discover</h4>
+            <p>Workshop to align on goals, requirements, and success metrics.</p>
+          </div>
+          <div>
+            <h4>02 — Design</h4>
+            <p>Prototype journeys, wireframes, and visuals aligned with brand voice.</p>
+          </div>
+          <div>
+            <h4>03 — Deliver</h4>
+            <p>Ship high-performance builds, monitoring, and training.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="section-heading">
+          <h2>Start a project today</h2>
+          <p>
+            Send a quick brief and jump straight into WhatsApp to finalize the details.
+          </p>
+        </div>
+        <form class="contact-form" action="/lead" method="POST">
+          <div class="form-grid">
+            <label>
+              Full Name
+              <input type="text" name="name" placeholder="Jane Doe" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" placeholder="you@company.com" required />
+            </label>
+            <label>
+              Company
+              <input type="text" name="company" placeholder="Company name" />
+            </label>
+            <label>
+              Project Summary
+              <textarea name="message" rows="4" placeholder="Tell us about your goals" required></textarea>
+            </label>
+          </div>
+          <button class="primary-btn" type="submit">
+            Send &amp; Open WhatsApp
+          </button>
+          <p class="form-note">
+            WhatsApp number: <strong>+{{ whatsapp_number }}</strong>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Corossal Labs</strong>
+        <p>Software that scales with your ambition.</p>
+      </div>
+      <div>
+        <p>CRM access: <a href="/crm">/crm</a></p>
+        <p>Login required for admin reporting.</p>
+      </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+  </body>
+</html>
